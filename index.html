@@ -226,6 +226,7 @@
       const container = document.getElementById("parameterContainer");
       const resultDiv = document.getElementById("result");
       const badge = document.getElementById("badge");
+      const brotImg = document.querySelector('.brot-img');
 
       // // Show badge only on mobile and only when user has scrolled down
       // function updateBadgeVisibility() {
@@ -281,11 +282,13 @@
           resultDiv.innerHTML =
             "ALHAMDULILLAH! <br> Der Schöpfer erlaubt die Bewegung. <br> <small>Du kaust das Brot.</small>";
           resultDiv.className = "success";
+          if (brotImg) brotImg.src = "./assets/issbrotchen.gif";
         } else {
           resultDiv.innerHTML =
             "STOPP! <br> Eine Bedingung fehlt. <br> <small>Die Hardware/Software streikt.</small>";
           resultDiv.className = "fail";
           document.getElementById("selectAll").checked = false;
+          if (brotImg) brotImg.src = "./assets/brot_512x512.png";
         }
 
         // Update badge visibility based on mobile/scroll/checkbox state
