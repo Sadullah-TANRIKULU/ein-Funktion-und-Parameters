@@ -227,23 +227,23 @@
       const resultDiv = document.getElementById("result");
       const badge = document.getElementById("badge");
 
-      // Show badge only on mobile and only when user has scrolled down
-      function updateBadgeVisibility() {
-        if (!badge) return;
-        const isMobile = window.matchMedia("(max-width: 560px)").matches;
-        if (!isMobile) {
-          badge.style.display = "none";
-          return;
-        }
-        const scrolled = window.scrollY > 30;
-        const checkboxes = document.querySelectorAll(".param-check");
-        const missing = !Array.from(checkboxes).every((cb) => cb.checked);
-        if (missing && scrolled) {
-          badge.style.display = "inline-block";
-        } else {
-          badge.style.display = "none";
-        }
-      }
+      // // Show badge only on mobile and only when user has scrolled down
+      // function updateBadgeVisibility() {
+      //   if (!badge) return;
+      //   const isMobile = window.matchMedia("(max-width: 560px)").matches;
+      //   if (!isMobile) {
+      //     badge.style.display = "none";
+      //     return;
+      //   }
+      //   const scrolled = window.scrollY > 30;
+      //   const checkboxes = document.querySelectorAll(".param-check");
+      //   const missing = !Array.from(checkboxes).every((cb) => cb.checked);
+      //   if (missing && scrolled) {
+      //     badge.style.display = "inline-block";
+      //   } else {
+      //     badge.style.display = "none";
+      //   }
+      // }
 
       parameterNamen.forEach((param) => {
         const div = document.createElement("div");
@@ -289,16 +289,16 @@
         }
 
         // Update badge visibility based on mobile/scroll/checkbox state
-        updateBadgeVisibility();
+        // updateBadgeVisibility();
       }
 
       // initialize warnings and badge state based on initial state
       checkLogic();
-      updateBadgeVisibility();
+      // updateBadgeVisibility();
 
-      // show/hide badge when user scrolls or when viewport changes
-      window.addEventListener("scroll", updateBadgeVisibility, { passive: true });
-      window.addEventListener("resize", updateBadgeVisibility);
+      // // show/hide badge when user scrolls or when viewport changes
+      // window.addEventListener("scroll", updateBadgeVisibility, { passive: true });
+      // window.addEventListener("resize", updateBadgeVisibility);
 
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker
